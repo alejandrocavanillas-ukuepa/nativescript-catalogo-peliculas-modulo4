@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "57056855149",
+    "project_id": "catalogo-de-peliculas-e0791",
+    "storage_bucket": "catalogo-de-peliculas-e0791.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:57056855149:android:4abe18571a171479be6b64",
+        "android_client_info": {
+          "package_name": "org.nativescript.Angular"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCqfGAZ_JEdieLzN_zEaGj-9wVO52JnLwc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
