@@ -1,0 +1,91 @@
+<ActionBar title="Agregar Película">
+    <NavigationButton text="Atrás" android.systemIcon="ic_menu_back" (tap)="onBackTap()"></NavigationButton>
+</ActionBar>
+
+<ScrollView>
+    <StackLayout class="p-20" #peliculaForm="ngForm" ngForm>
+        
+        <Label text="Nueva Película" class="h1 m-b-20"></Label>
+
+        <!-- Campo 1: Título con Two-Way Binding y Directiva Personalizada -->
+        <Label text="Título de la película:" class="font-weight-bold"></Label>
+        <TextField hint="Ej. Interstellar"
+                   name="titulo"
+                   [(ngModel)]="nuevaPelicula.titulo"
+                   #tituloCtrl="ngModel"
+                   required
+                   [tituloValido]="4"
+                   class="input input-border m-b-5">
+        </TextField>
+
+        <!-- Mensajes de validación -->
+        <Label *ngIf="tituloCtrl.invalid && (tituloCtrl.dirty || tituloCtrl.touched)"
+               text="El título es obligatorio y debe tener al menos 4 caracteres."
+               class="text-danger m-b-15">
+        </Label>
+
+        <!-- Campo 2: Género -->
+        <Label text="Género:" class="font-weight-bold m-t-10"></Label>
+        <TextField hint="Ej. Ciencia Ficción"
+                   name="genero"
+                   [(ngModel)]="nuevaPelicula.genero"
+                   required
+                   class="input input-border m-b-15">
+        </TextField>
+
+        <!-- Campo 3: Año -->
+        <Label text="Año de estreno:" class="font-weight-bold"></Label>
+        <TextField hint="Ej. 2024"
+                   name="anio"
+                   keyboardType="number"
+                   [(ngModel)]="nuevaPelicula.anio"
+                   required
+                   class="input input-border m-b-15">
+        </TextField>
+
+        <!-- Campo 4: Sinopsis -->
+        <Label text="Sinopsis:" class="font-weight-bold"></Label>
+        <TextView hint="Escribe una breve descripción..."
+                  name="sinopsis"
+                  [(ngModel)]="nuevaPelicula.sinopsis"
+                  height="100"
+                  class="input input-border m-b-20">
+        </TextView>
+
+<!-- Sección de Cámara y Compartir Imagen -->
+        <Label text="Portada / Foto de la película:" class="font-weight-bold m-t-10"></Label>
+        <Button text="Tomar Foto con Cámara"
+                (tap)="tomarFoto()"
+                class="btn btn-outline m-b-10">
+        </Button>
+
+        <Image *ngIf="fotoCapturada"
+               [src]="fotoCapturada"
+               height="200"
+               stretch="aspectFit"
+               class="m-b-10">
+        </Image>
+
+        <Button *ngIf="fotoCapturada"
+                text="Compartir Foto Capturada"
+                (tap)="compartirImagen()"
+                class="btn btn-outline m-b-15">
+        </Button>
+
+        <!-- Botón Guardar (deshabilitado si el formulario no es válido) -->
+        <Button text="Guardar Película"
+                [isEnabled]="peliculaForm.valid"
+                (tap)="guardarPelicula()"
+                class="btn btn-primary">
+        </Button>
+
+
+        <!-- Botón Guardar (deshabilitado si el formulario no es válido) -->
+        <Button text="Guardar Película"
+                [isEnabled]="peliculaForm.valid"
+                (tap)="guardarPelicula()"
+                class="btn btn-primary">
+        </Button>
+
+    </StackLayout>
+</ScrollView>

@@ -1,0 +1,38 @@
+<ActionBar [title]="pelicula?.titulo || 'Detalle'">
+    <NavigationButton text="Atrás" android.systemIcon="ic_menu_back" (tap)="onBackTap()"></NavigationButton>
+</ActionBar>
+
+<ScrollView>
+    <StackLayout *ngIf="pelicula" class="p-20">
+
+        <Image 
+            [src]="pelicula.imagen || 'res://movie_icon'" 
+            width="180" 
+            height="250" 
+            stretch="aspectFill" 
+            borderRadius="10" 
+            horizontalAlignment="center" 
+            class="m-b-15">
+        </Image>
+
+        <Label [text]="pelicula.titulo" class="h1 font-weight-bold m-b-10"></Label>
+        <Label [text]="'Género: ' + pelicula.genero" class="h3 text-muted m-b-5"></Label>
+        <Label [text]="'Año: ' + pelicula.anio" class="h3 text-muted m-b-15"></Label>
+        <Label [text]="pelicula.sinopsis" textWrap="true" class="body m-b-20"></Label>
+
+        <!-- Estrella con gestos y animación -->
+        <StackLayout horizontalAlignment="center" class="m-t-20">
+            <Label #iconoFavorito
+                   text="★"
+                   fontSize="48"
+                   [color]="esFavorita ? '#FFD700' : '#888888'"
+                   (doubleTap)="onDoubleTapFavorito($event)"
+                   (longPress)="onLongPressFavorito($event)"
+                   horizontalAlignment="center">
+            </Label>
+            <Label text="Haz doble toque o mantén presionada la estrella" 
+                   class="footnote text-center text-muted m-t-5">
+            </Label>
+        </StackLayout>
+    </StackLayout>
+</ScrollView>

@@ -1,0 +1,19 @@
+<ActionBar title="Inicio - Películas">
+  <NavigationButton text="☰" (tap)="onDrawerButtonTap()"></NavigationButton>
+  <ActionItem text="Catálogo" (tap)="irA('/peliculas')" ios.position="right" android.position="actionBar"></ActionItem>
+  <ActionItem text="Buscar" (tap)="irA('/search')" ios.position="right" android.position="actionBar"></ActionItem>
+  <ActionItem text="Favoritos" (tap)="irA('/featured')" ios.position="right" android.position="actionBar"></ActionItem>
+  <ActionItem text="Settings" (tap)="irA('/settings')" ios.position="right" android.position="actionBar"></ActionItem>
+</ActionBar>
+
+<StackLayout class="p-15">
+  <Label text="Películas en 'Leer ahora' (Redux)" class="h2 m-b-10"></Label>
+  <ListView [items]="leerAhora$ | async" height="100%">
+    <ng-template let-item="item">
+      <StackLayout class="p-10">
+        <Label [text]="item.titulo" class="font-weight-bold"></Label>
+        <Label [text]="item.director + ' (' + item.anio + ')'"></Label>
+      </StackLayout>
+    </ng-template>
+  </ListView>
+</StackLayout>

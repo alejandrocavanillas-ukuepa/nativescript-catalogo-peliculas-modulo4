@@ -1,0 +1,9 @@
+<ActionBar title="Editar Usuario">
+  <NavigationButton text="Atrás" android.systemIcon="ic_menu_back" (tap)="routerExtensions.back()"></NavigationButton>
+</ActionBar>
+
+<StackLayout class="p-15">
+  <Label text="Nuevo nombre de usuario:" class="m-b-5"></Label>
+  <TextField [(ngModel)]="nombre" hint="Escribe tu nombre" class="m-b-15"></TextField>
+  <Button text="Guardar cambios" (tap)="guardar()"></Button>
+</StackLayout>

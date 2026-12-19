@@ -1,0 +1,23 @@
+.movie-card {
+    background-color: rgb(187, 187, 187);
+    border-left-width: 6;
+    border-left-color: #010d79;
+    padding: 16;
+    margin-bottom: 12;
+    border-radius: 4;
+}
+.movie-title {
+    font-size: 18;
+    font-weight: bold;
+    color: #FFFFFF;
+}
+.movie-meta {
+    font-size: 14;
+    color: #363636;
+    margin-top: 4;
+}
+.movie-director {
+    font-size: 13;
+    color: #470206;
+    margin-top: 2;
+}

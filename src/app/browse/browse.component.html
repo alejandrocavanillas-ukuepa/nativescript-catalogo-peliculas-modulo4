@@ -1,0 +1,19 @@
+<ActionBar class="action-bar">
+    <NavigationButton visibility="hidden"></NavigationButton>
+    <GridLayout columns="50, *">
+        <Label class="action-bar-title" text="Cines Cercanos" colSpan="2"></Label>
+        <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+    </GridLayout>
+</ActionBar>
+
+<GridLayout rows="*" backgroundColor="#CCCCCC">
+    <MapView
+        row="0"
+        height="100%"
+        width="100%"
+        latitude="25.7904"
+        longitude="-108.9859"
+        zoom="14"
+        (ready)="onMapReady($event)">
+    </MapView>
+</GridLayout>

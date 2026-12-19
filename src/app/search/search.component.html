@@ -1,0 +1,27 @@
+<ActionBar title="Buscar Películas">
+  <NavigationButton text="☰" (tap)="onDrawerButtonTap()"></NavigationButton>
+  <ActionItem text="Favoritos" (tap)="routerExtensions.navigate(['/featured'])" ios.position="right" android.position="actionBar"></ActionItem>
+</ActionBar>
+
+<GridLayout rows="auto, auto, *" class="p-15">
+  <GridLayout row="0" columns="*, auto" class="m-b-10">
+    <TextField col="0" hint="Título, género o director..." [(ngModel)]="terminoBusqueda" (returnPress)="buscar()"></TextField>
+    <Button col="1" text="Buscar" (tap)="buscar()"></Button>
+  </GridLayout>
+
+  <Label row="1" *ngIf="mensajeEstado" [text]="mensajeEstado" class="m-b-10 text-center"></Label>
+
+  <ListView row="2" [items]="peliculas">
+    <ng-template let-item="item">
+      <GridLayout columns="60, *, auto" class="p-10">
+        <Image col="0" [src]="item.imagen" width="50" height="75" stretch="aspectFill"></Image>
+        <StackLayout col="1" class="m-l-10">
+          <Label [text]="item.titulo" class="font-weight-bold"></Label>
+          <Label [text]="item.director + ' (' + item.anio + ')'"></Label>
+          <Label [text]="item.genero"></Label>
+        </StackLayout>
+        <Button col="2" [text]="esFavorito(item.id) ? '★' : '☆'" (tap)="guardarFavorito(item)"></Button>
+      </GridLayout>
+    </ng-template>
+  </ListView>
+</GridLayout>

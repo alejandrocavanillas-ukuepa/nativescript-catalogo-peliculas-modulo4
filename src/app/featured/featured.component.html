@@ -1,0 +1,18 @@
+<ActionBar title="Mis Favoritos">
+  <NavigationButton text="Atrás" android.systemIcon="ic_menu_back" (tap)="routerExtensions.back()"></NavigationButton>
+  <ActionItem text="Inicio" (tap)="routerExtensions.navigate(['/home'])" ios.position="right" android.position="actionBar"></ActionItem>
+</ActionBar>
+
+<StackLayout class="p-15">
+  <ListView [items]="favoritos$ | async" height="100%">
+    <ng-template let-item="item">
+      <GridLayout columns="*, auto" class="p-10">
+        <StackLayout col="0">
+          <Label [text]="item.titulo" class="font-weight-bold"></Label>
+          <Label [text]="item.director + ' • ' + item.genero"></Label>
+        </StackLayout>
+        <Button col="1" text="Leer ahora" (tap)="leerAhora(item)"></Button>
+      </GridLayout>
+    </ng-template>
+  </ListView>
+</StackLayout>
